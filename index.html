@@ -2440,18 +2440,23 @@
   // her shoulder plate, glowing blue suit lights, and huge bright-cyan
   // crystal feathered wings. `flash` 0..1 washes her toward white-hot.
   function drawGirl(cx, cy, s, opts){
-    var bob = opts.bob || 0, flash = opts.flash || 0, wingSweep = opts.wingSweep || 0, squash = opts.squash || 0;
+    var bob = opts.bob || 0, flash = opts.flash || 0, wingSweep = opts.wingSweep || 0, squash = opts.squash || 0, wingFlap = opts.wingFlap || 0;
     cy += bob;
     function C(normal, hot){ return flash > 0.55 ? hot : normal; }
     ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s * (1 - squash * 0.16)); ctx.translate(-cx, -cy);
-    // wings — layered feathers, sweeping forward as the morph begins
+    // wings — layered feathers, sweeping forward as the morph begins.
+    // `wingFlap` (-1..1) beats them: every feather rotates on its root,
+    // the tips swinging up and down in an arc (the longest feathers
+    // travel farthest) and the whole wing pressing down a touch on the
+    // downstroke — so a caller can lock the wing beat to her body's
+    // motion and the wings move WITH her instead of sitting still.
     [-1, 1].forEach(function(sd){
       var sweep = wingSweep * sd * 26;
       for(var f = 0; f < 6; f++){
         var a = (-0.5 - f * 0.30) * sd + wingSweep * 0.9 * sd;
-        var len = 44 - f * 4, bx = cx + sd * 10, by = cy - 26 + f * 5;
-        var tipX = bx + Math.sin(a + 1.25 * sd) * 0 + sd * len * 0.92 + sweep * (f * 0.14 + 0.4);
-        var tipY = by - len * 0.52 + f * 7 + wingSweep * 16;
+        var len = 44 - f * 4, bx = cx + sd * 10, by = cy - 26 + f * 5 - wingFlap * 2.5;
+        var tipX = bx + Math.sin(a + 1.25 * sd) * 0 + sd * len * 0.92 + sweep * (f * 0.14 + 0.4) - sd * wingFlap * len * 0.10;
+        var tipY = by - len * 0.52 + f * 7 + wingSweep * 16 - wingFlap * len * 0.32;
         poly([[bx, by], [tipX, tipY], [bx + sd * 7, by + 9]], C(f % 2 ? '#a5f2ff' : '#e8faff', '#ffffff'));
         poly([[bx, by], [tipX, tipY], [bx + sd * 3, by + 4]], C('#54d8f8', '#dff6ff'));
       }
@@ -3047,7 +3052,7 @@
           // she walks in from the left with a bouncy sprite gait
           var wx = lerp(38, 104, Math.min(cw * 1.25, 1));
           var gait = Math.abs(Math.sin(t * 9)) * 3;
-          drawGirl(wx, 158 - gait, 0.92, { wingSweep: 0.12, squash: gait * 0.012 });
+          drawGirl(wx, 158 - gait, 0.92, { wingSweep: 0.12, wingFlap: 0.30 - (gait / 3) * 0.85, squash: gait * 0.012 });
           // Mu hovers along at her left, keeping pace down the corridor
           drawMu(wx - 33, 138 - Math.abs(Math.sin(t * 5.2)) * 3, 0.6, t, false);
           caption('CORRIDOR', '');
@@ -3072,7 +3077,7 @@
         var pt = (u - 0.27) / 0.07;
         drawBG(t, 0);
         ctx.save(); ctx.globalAlpha = Math.min(pt * 1.6, 1);
-        drawGirl(cx, cy, 1.05, { bob: Math.sin(t * 2.2) * 2.5, charge: pt * 0.4 });
+        drawGirl(cx, cy, 1.05, { bob: Math.sin(t * 2.2) * 2.5, wingFlap: Math.sin(t * 2.2) * 0.85, charge: pt * 0.4 });
         ctx.restore();
         drawMu(cx - 63, cy + 28 + Math.sin(t * 2.6) * 2, 0.64, t, false);
         if(pt > 0.4) caption('WALKING MODE', '');
@@ -3202,9 +3207,10 @@
     } else if(st.think){
       // INTERFACING — she stands perfectly still, hand to the side of
       // her head on her headphone, working through her built-in
-      // computer; only the data motes around her head and the pulsing
-      // headphone light move.
-      drawGirl(cx, cy, sc, { bob: 0, wingSweep: 0.05, touchHead: true, blink: (t % 3.7) < 0.13 });
+      // computer; the data motes around her head and the pulsing
+      // headphone light move, and her wings keep a slow, gentle sway
+      // so they stay alive while her body holds still.
+      drawGirl(cx, cy, sc, { bob: 0, wingSweep: 0.05, wingFlap: Math.sin(t * 1.6) * 0.3, touchHead: true, blink: (t % 3.7) < 0.13 });
       var hx = cx + 17 * ks, hy = cy - 34 * ks;
       ctx.strokeStyle = 'rgba(111,210,255,' + (0.45 + 0.35 * Math.sin(t * 5)).toFixed(2) + ')';
       ctx.lineWidth = 2 * ks;
@@ -3216,10 +3222,14 @@
       }
     } else {
       // walking-mode idle — stepped sprite frames like a real game:
-      // wing-flap cycle, blink, hover bob
-      var bob = Math.round(Math.sin(t * 1.9) * 2.4);
-      var flap = Math.round((0.16 + 0.20 * Math.sin(t * 2.8)) * 20) / 20;
-      drawGirl(cx, cy, sc, { bob: bob, wingSweep: flap, blink: (t % 3.7) < 0.13 });
+      // blink, hover bob, and a wing beat driven by the SAME beat as
+      // the bob, so her wings move with her body: the downstroke
+      // (feather tips sweeping down) is what lifts her, and she
+      // settles back down as the wings rise again.
+      var beat = Math.sin(t * 2.6);
+      var bob = Math.round(-beat * 2.4);
+      var wflap = Math.round(-beat * 12) / 12;
+      drawGirl(cx, cy, sc, { bob: bob, wingSweep: 0.10, wingFlap: wflap, blink: (t % 3.7) < 0.13 });
     }
     // Mu hovers at her left in EVERY mode — walking, thinking, mid-
     // transformation (watching her parts fold, from a safe spot at
