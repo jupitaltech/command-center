@@ -163,6 +163,9 @@
   .ctl-btn.primary{background:var(--teal); border-color:var(--line); color:#fff}
   @media (prefers-color-scheme: dark){ .ctl-btn.primary{color:#062a2e} }
   .ctl-btn[aria-pressed="false"]{opacity:.65}
+  .ctl-btn.hf-on{background:var(--coral); border-color:var(--line); color:#fff}
+  @media (prefers-color-scheme: dark){ .ctl-btn.hf-on{color:#33150c} }
+  .ctl-btn.hf-live{animation:micPulse 1.8s ease-in-out infinite}
 
   /* ---------- Chat ---------- */
   .chat{
@@ -864,6 +867,7 @@
       <div class="stage-controls">
         <button class="ctl-btn primary" id="listenBtn" type="button">🔊 <span id="listenLabel">Listen</span></button>
         <button class="ctl-btn" id="voiceBtn" type="button" aria-pressed="true">🗣️ <span id="voiceLabel">Voice: On</span></button>
+        <button class="ctl-btn" id="hfBtn" type="button" aria-pressed="false">🎙️ <span id="hfLabel">Hands-free: Off</span></button>
       </div>
     </div>
   </section>
@@ -1588,6 +1592,7 @@
     document.getElementById('sendLabel').textContent = ui.send;
     document.getElementById('listenLabel').textContent = ui.listen;
     document.getElementById('voiceLabel').textContent = voiceOn ? ui.voiceOn : ui.voiceOff;
+    refreshHfLabel();
     input.placeholder = ui.placeholder;
     kicker.textContent = ui.kicker;
     document.documentElement.lang = L().bcp;
@@ -1853,23 +1858,177 @@
   document.addEventListener('pointerdown', firstTouch);
   document.addEventListener('keydown', firstTouch);
 
-  // ================= Microphone (where the browser offers it) =================
+  // ================= Microphone + hands-free mode =================
+  // One tap on 🎤 hears a single sentence, as before. The Hands-free
+  // button is the always-on version: Jennifer keeps listening, sends
+  // each finished sentence on its own, and the microphone re-opens by
+  // itself after every reply — no tapping between turns, so a whole
+  // conversation can happen hands-free. While Jennifer herself is
+  // speaking (or composing a reply) the mic pauses, so she never hears
+  // her own voice and answers herself. It stays on until the visitor
+  // taps Hands-free or 🎤 again. Nothing is recorded or stored by the
+  // page — the browser's own speech recognition does the hearing.
   var Recog = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!Recog){ micBtn.style.display = 'none'; }
-  else {
-    var recog = null, listening = false;
-    micBtn.addEventListener('click', function(){
-      if(listening){ try{ recog.stop(); }catch(e){} return; }
-      recog = new Recog();
+  var hfBtn = document.getElementById('hfBtn');
+  var HF_STR = {
+    en:{ on:"Hands-free: On", off:"Hands-free: Off",
+      listening:"Hands-free is on — I'm listening. Just start talking; tap Hands-free or 🎤 to stop.",
+      denied:"The browser blocked the microphone, so hands-free is off. Allow microphone access, then tap Hands-free again." },
+    es:{ on:"Manos libres: Sí", off:"Manos libres: No",
+      listening:"Manos libres activado — te escucho. Empieza a hablar; toca Manos libres o 🎤 para parar.",
+      denied:"El navegador bloqueó el micrófono, así que manos libres está desactivado. Permite el acceso al micrófono y vuelve a tocar Manos libres." },
+    fr:{ on:"Mains libres : Oui", off:"Mains libres : Non",
+      listening:"Mains libres activé — je t'écoute. Parle quand tu veux ; touche Mains libres ou 🎤 pour arrêter.",
+      denied:"Le navigateur a bloqué le micro, donc mains libres est désactivé. Autorise l'accès au micro, puis touche à nouveau Mains libres." },
+    de:{ on:"Freisprechen: An", off:"Freisprechen: Aus",
+      listening:"Freisprechen ist an — ich höre zu. Sprich einfach los; tippe auf Freisprechen oder 🎤 zum Stoppen.",
+      denied:"Der Browser hat das Mikrofon blockiert, also ist Freisprechen aus. Erlaube den Mikrofonzugriff und tippe dann erneut auf Freisprechen." },
+    pt:{ on:"Mãos livres: Ligado", off:"Mãos livres: Desligado",
+      listening:"Mãos livres ativado — estou ouvindo. É só falar; toque em Mãos livres ou 🎤 para parar.",
+      denied:"O navegador bloqueou o microfone, então mãos livres está desativado. Permita o acesso ao microfone e toque em Mãos livres novamente." },
+    it:{ on:"Vivavoce: Sì", off:"Vivavoce: No",
+      listening:"Vivavoce attivo — ti ascolto. Parla pure; tocca Vivavoce o 🎤 per fermarti.",
+      denied:"Il browser ha bloccato il microfono, quindi il vivavoce è disattivato. Consenti l'accesso al microfono e tocca di nuovo Vivavoce." },
+    ru:{ on:"Свободные руки: Вкл", off:"Свободные руки: Выкл",
+      listening:"Режим свободных рук включён — я слушаю. Просто говори; нажми «Свободные руки» или 🎤, чтобы остановить.",
+      denied:"Браузер заблокировал микрофон, поэтому режим свободных рук выключен. Разреши доступ к микрофону и нажми «Свободные руки» ещё раз." },
+    uk:{ on:"Вільні руки: Увімк", off:"Вільні руки: Вимк",
+      listening:"Режим вільних рук увімкнено — я слухаю. Просто говори; натисни «Вільні руки» або 🎤, щоб зупинити.",
+      denied:"Браузер заблокував мікрофон, тому режим вільних рук вимкнено. Дозволь доступ до мікрофона й натисни «Вільні руки» ще раз." },
+    ar:{ on:"بدون يدين: يعمل", off:"بدون يدين: متوقف",
+      listening:"وضع عدم استخدام اليدين يعمل — أنا أستمع. تحدث متى شئت؛ اضغط «بدون يدين» أو 🎤 للإيقاف.",
+      denied:"حظر المتصفح الميكروفون، لذا توقف وضع عدم استخدام اليدين. اسمح بالوصول إلى الميكروفون ثم اضغط «بدون يدين» مرة أخرى." },
+    hi:{ on:"हैंड्स-फ़्री: चालू", off:"हैंड्स-फ़्री: बंद",
+      listening:"हैंड्स-फ़्री चालू है — मैं सुन रही हूँ। बस बोलना शुरू कीजिए; रोकने के लिए हैंड्स-फ़्री या 🎤 छूिए।",
+      denied:"ब्राउज़र ने माइक्रोफोन रोक दिया, इसलिए हैंड्स-फ़्री बंद है। माइक्रोफोन की अनुमति दीजिए, फिर हैंड्स-फ़्री फिर से छूिए।" },
+    zh:{ on:"免提：开", off:"免提：关",
+      listening:"免提已开启——我在听。直接说话就行；点“免提”或 🎤 停止。",
+      denied:"浏览器阻止了麦克风，所以免提已关闭。请允许麦克风权限，然后再点一次“免提”。" },
+    ja:{ on:"ハンズフリー：オン", off:"ハンズフリー：オフ",
+      listening:"ハンズフリーがオンです——聞いています。そのまま話してください。止めるときは「ハンズフリー」か 🎤 をタップ。",
+      denied:"ブラウザがマイクをブロックしたため、ハンズフリーはオフになりました。マイクの許可をしてから、もう一度「ハンズフリー」をタップしてください。" },
+    ko:{ on:"핸즈프리: 켬", off:"핸즈프리: 끔",
+      listening:"핸즈프리가 켜졌어요 — 듣고 있어요. 그냥 말씀하세요. 멈추려면 '핸즈프리'나 🎤를 누르세요.",
+      denied:"브라우저가 마이크를 차단해서 핸즈프리가 꺼졌어요. 마이크 접근을 허용한 뒤 '핸즈프리'를 다시 눌러 주세요." }
+  };
+  function HFS(){ return HF_STR[lang] || HF_STR.en; }
+  var handsFree = false;
+  var recog = null, listening = false;
+  var jenSpeaking = false;
+  var hfTimer = null;
+  function refreshHfLabel(){
+    var el = document.getElementById('hfLabel');
+    if(el) el.textContent = handsFree ? HFS().on : HFS().off;
+  }
+  function hfHint(txt){ var h = document.getElementById('turnHint'); if(h) h.textContent = txt || ''; }
+  function updateHfUI(){
+    if(hfBtn){
+      hfBtn.setAttribute('aria-pressed', handsFree ? 'true' : 'false');
+      hfBtn.classList.toggle('hf-on', handsFree);
+      hfBtn.classList.toggle('hf-live', handsFree && listening);
+    }
+    refreshHfLabel();
+    micBtn.classList.toggle('listening', listening);
+  }
+  function clearHfTimer(){ if(hfTimer){ clearTimeout(hfTimer); hfTimer = null; } }
+  function scheduleHfRestart(delay){
+    clearHfTimer();
+    if(!handsFree) return;
+    hfTimer = setTimeout(function(){
+      hfTimer = null;
+      if(!handsFree || jenSpeaking) return;
+      if(document.hidden){ scheduleHfRestart(2000); return; }
+      startRecog();
+    }, delay || 300);
+  }
+  function startRecog(){
+    if(!Recog || listening) return;
+    clearHfTimer();
+    try{
+      if(!recog) recog = new Recog();
       recog.lang = L().bcp;
-      recog.interimResults = false;
-      recog.onresult = function(ev){
-        var transcript = '';
-        for(var i=0;i<ev.results.length;i++) transcript += ev.results[i][0].transcript;
-        if(transcript.trim()) sendUser(transcript);
-      };
-      recog.onend = recog.onerror = function(){ listening = false; micBtn.classList.remove('listening'); };
-      try{ recog.start(); listening = true; micBtn.classList.add('listening'); }catch(e){}
+      recog.continuous = handsFree;
+      recog.interimResults = handsFree;
+      recog.onresult = onRecogResult;
+      recog.onend = onRecogEnd;
+      recog.onerror = onRecogError;
+      recog.start();
+      listening = true;
+      micBtn.classList.remove('ready');
+    }catch(e){ listening = false; }
+    updateHfUI();
+  }
+  function stopRecog(){
+    clearHfTimer();
+    if(recog && listening){ try{ recog.stop(); }catch(e){} }
+    listening = false;
+    updateHfUI();
+  }
+  function onRecogResult(ev){
+    var finalText = '', interim = '';
+    for(var i = ev.resultIndex || 0; i < ev.results.length; i++){
+      if(ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+      else interim += ev.results[i][0].transcript;
+    }
+    if(finalText.trim()){
+      // Pause the mic while she composes and speaks her reply, so her
+      // own voice can't feed back in as a new "message" from the room.
+      if(handsFree) stopRecog();
+      sendUser(finalText);
+    } else if(interim && handsFree){
+      hfHint('🎙️ ' + interim.trim());
+    }
+  }
+  function onRecogEnd(){
+    listening = false;
+    updateHfUI();
+    // Browsers end recognition on their own after a pause — in
+    // hands-free mode that is just a breath, so open the mic again.
+    if(handsFree && !jenSpeaking) scheduleHfRestart(300);
+  }
+  function onRecogError(ev){
+    listening = false;
+    if(ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')){
+      setHandsFree(false);
+      hfHint(HFS().denied);
+      return;
+    }
+    updateHfUI();
+    if(handsFree && !jenSpeaking) scheduleHfRestart(700);
+  }
+  function setHandsFree(on){
+    handsFree = !!on && !!Recog;
+    clearHfTimer();
+    if(handsFree){
+      hfHint(HFS().listening);
+      if(!jenSpeaking) startRecog();
+    } else {
+      stopRecog();
+      hfHint('');
+    }
+    updateHfUI();
+  }
+  // Jennifer's speaking state drives the mic pause: wrap setSpeaking so
+  // every line she says (recordings and fallback voice alike) closes the
+  // mic, and the end of her last queued line re-opens it in hands-free.
+  var baseSetSpeaking = setSpeaking;
+  setSpeaking = function(on){
+    baseSetSpeaking(on);
+    jenSpeaking = !!on;
+    if(!Recog) return;
+    if(on) stopRecog();
+    else if(handsFree) scheduleHfRestart(450);
+  };
+  if(!Recog){ micBtn.style.display = 'none'; if(hfBtn) hfBtn.style.display = 'none'; }
+  else {
+    if(hfBtn) hfBtn.addEventListener('click', function(){ setHandsFree(!handsFree); });
+    micBtn.addEventListener('click', function(){
+      if(handsFree){ setHandsFree(false); return; }
+      if(listening){ stopRecog(); return; }
+      startRecog();
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && handsFree && !jenSpeaking && !listening) scheduleHfRestart(200);
     });
   }
 
