@@ -1,0 +1,50 @@
+{
+  "updatedAt": "2026-12-15T15:17:10Z",
+  "jobs": [
+    {
+      "name": "Jennifer + Mu companion build — Phase 1",
+      "pct": 100,
+      "doneUnits": 35,
+      "totalUnits": 35,
+      "status": "done",
+      "step": "Phase 1 complete — foundation ESP record definitions and Papyrus sources done",
+      "blocker": "Creation Kit is not installed on the desktop — the ESP exists as complete validated record definitions, not a binary .esp yet."
+    },
+    {
+      "name": "Jennifer + Mu build — Phase 2 voice recording",
+      "pct": 50,
+      "doneUnits": 39,
+      "totalUnits": 78,
+      "status": "running",
+      "step": "Step 6/6 — manifest written; mirroring Jennifer's 39 recorded lines to the PC sandbox",
+      "blocker": "Mu's 39 lines are blocked — no voice casting exists in the design. ElevenLabs Bella is blocked (401); Jennifer's lines were recorded with the fallback voice."
+    },
+    {
+      "name": "Skyrim desktop deployment",
+      "pct": 4,
+      "doneUnits": 1,
+      "totalUnits": 25,
+      "status": "blocked",
+      "step": "Step 1/5 — framework (SKSE + Address Library); SKSE 2.3.1 installed and verified",
+      "blocker": "Address Library for runtime 1.7.104 (version-1-7-104-0.bin) is absent on both machines — it needs a Nexus download, which needs Jon's authenticator code."
+    },
+    {
+      "name": "Skyrim laptop deployment",
+      "pct": 0,
+      "doneUnits": 0,
+      "totalUnits": 10,
+      "status": "running",
+      "step": "Step 1/5 — compatibility check (11 of 13 archives checked); Bruma held (BSAssets.esm missing)",
+      "blocker": null
+    },
+    {
+      "name": "Skyrim modding tools install",
+      "pct": 0,
+      "doneUnits": 0,
+      "totalUnits": 4,
+      "status": "running",
+      "step": "Step 1/4 — Creation Kit (Steam app 1946180) install in progress",
+      "blocker": null
+    }
+  ]
+}
