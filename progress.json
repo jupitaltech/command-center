@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T15:17:10Z",
+  "updatedAt": "2026-12-16T00:37:36Z",
   "jobs": [
     {
       "name": "Jennifer + Mu companion build — Phase 1",
@@ -7,8 +7,8 @@
       "doneUnits": 35,
       "totalUnits": 35,
       "status": "done",
-      "step": "Phase 1 complete — foundation ESP record definitions and Papyrus sources done",
-      "blocker": "Creation Kit is not installed on the desktop — the ESP exists as complete validated record definitions, not a binary .esp yet."
+      "step": "STEP 4/4 Papyrus sources: DONE — 35/35 counted units",
+      "blocker": "Creation Kit is not installed on the desktop (Jon-step: install free \"Skyrim Special Edition Creation Kit\" from Steam). Foundation ESP therefore exists as complete validated record definitions (esp-source/records.json + RECORDS.md), not a binary .esp — no ESP was faked."
     },
     {
       "name": "Jennifer + Mu build — Phase 2 voice recording",
@@ -16,34 +16,52 @@
       "doneUnits": 39,
       "totalUnits": 78,
       "status": "running",
-      "step": "Step 6/6 — manifest written; mirroring Jennifer's 39 recorded lines to the PC sandbox",
-      "blocker": "Mu's 39 lines are blocked — no voice casting exists in the design. ElevenLabs Bella is blocked (401); Jennifer's lines were recorded with the fallback voice."
+      "step": "STEP 5/6 Mu's 39 lines: BLOCKED — no voice casting exists in the design; per instructions no voice was invented for him. His v1 in-game voice stays the design's vanilla placeholder (FemaleShrill) until Jon picks a castin",
+      "blocker": null
     },
     {
       "name": "Skyrim desktop deployment",
-      "pct": 4,
-      "doneUnits": 1,
+      "pct": 92,
+      "doneUnits": 23,
       "totalUnits": 25,
       "status": "blocked",
-      "step": "Step 1/5 — framework (SKSE + Address Library); SKSE 2.3.1 installed and verified",
-      "blocker": "Address Library for runtime 1.7.104 (version-1-7-104-0.bin) is absent on both machines — it needs a Nexus download, which needs Jon's authenticator code."
+      "step": "STEP 5/5 launch test + desktop shortcut: IN PROGRESS — 125217/125219 counted units",
+      "blocker": "Lux - Resources.esp — ships in Lux Via's Resource Pack, waits on Jon's ENB vs No-ENB choice. Its dependents (Lux Orbis.esp chain incl. 3 Lux Orbis patches) stay undeployed/disabled and are named in the report. Beyond Skyrim Bruma stays HELD — the 2.0.1 release's required Assets (BSAssets 2026.11.14) failed to download; the only BSAssets.esm present is the old 1.6.3 file (2023), which IS enabled be"
     },
     {
       "name": "Skyrim laptop deployment",
-      "pct": 0,
-      "doneUnits": 0,
+      "pct": 70,
+      "doneUnits": 7,
       "totalUnits": 10,
       "status": "running",
-      "step": "Step 1/5 — compatibility check (11 of 13 archives checked); Bruma held (BSAssets.esm missing)",
+      "step": "STEP 5/5 launch test: DONE (test executed twice; game exits silently during startup BEFORE the main menu with both the deployment load order AND the pre-deployment baseline load order - pre-existing condition, NOT caused",
       "blocker": null
     },
     {
       "name": "Skyrim modding tools install",
-      "pct": 0,
-      "doneUnits": 0,
+      "pct": 75,
+      "doneUnits": 3,
       "totalUnits": 4,
       "status": "running",
-      "step": "Step 1/4 — Creation Kit (Steam app 1946180) install in progress",
+      "step": "STEP 1/4 Creation Kit (Steam app 1946180): BLOCKED — Steam client is installed (D:\\Steam) and was started via a scheduled task in gamma's session, but it is NOT signed in: ActiveUser=0 and no logon in D:\\Steam\\logs\\conne",
+      "blocker": null
+    },
+    {
+      "name": "Nexus downloads",
+      "pct": 50,
+      "doneUnits": 1,
+      "totalUnits": 2,
+      "status": "running",
+      "step": "1/2 landed + verified: Address Library landed; BSAssets.esm still missing",
+      "blocker": null
+    },
+    {
+      "name": "Jennifer + Mu companion build — Phase 3 — ESP assembly",
+      "pct": 100,
+      "doneUnits": 206,
+      "totalUnits": 206,
+      "status": "done",
+      "step": "206/206 counted units",
       "blocker": null
     }
   ]
