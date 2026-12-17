@@ -1,1 +1,74 @@
-ewogICJ2ZXJzaW9uIjogMSwKICAidXBkYXRlZCI6ICIyMDI2LTEyLTE1IiwKICAibm90ZXMiOiAiS2V5bGVzcy9wdWJsaWMgZW5naW5lcyBhbmQgY3VycmVudCBiZXN0IEZSRUUgbW9kZWwgbmFtZXMgb25seS4gTmV2ZXIgcHV0IGEgcGVyc29uYWwgQVBJIGtleSBpbiB0aGlzIGZpbGUuIiwKICAidHJhbnNsYXRpb24iOiBbCiAgICB7CiAgICAgICJuYW1lIjogIkdvb2dsZSBUcmFuc2xhdGUgKGtleWxlc3MpIiwKICAgICAgImVuZHBvaW50IjogImh0dHBzOi8vdHJhbnNsYXRlLmdvb2dsZWFwaXMuY29tL3RyYW5zbGF0ZV9hL3NpbmdsZT9jbGllbnQ9Z3R4IiwKICAgICAgImtleWxlc3MiOiB0cnVlLAogICAgICAibm90ZXMiOiAiRnJlZSwgbm8ga2V5LCBubyBzaWdudXAuIgogICAgfQogIF0sCiAgImNoYXQiOiBbCiAgICB7CiAgICAgICJuYW1lIjogIlBvbGxpbmF0aW9ucyBDbGFzc2ljIChrZXlsZXNzKSIsCiAgICAgICJlbmRwb2ludCI6ICJodHRwczovL3RleHQucG9sbGluYXRpb25zLmFpLyIsCiAgICAgICJvcGVuYWlFbmRwb2ludCI6ICJodHRwczovL3RleHQucG9sbGluYXRpb25zLmFpL29wZW5haSIsCiAgICAgICJrZXlsZXNzIjogdHJ1ZSwKICAgICAgImJlc3RGcmVlTW9kZWwiOiAib3BlbmFpLWZhc3QiLAogICAgICAibW9kZWxMYWJlbCI6ICJHUFQtNiBMdW5hIiwKICAgICAgIm5vdGVzIjogIk5vIGtleSwgbm8gc2lnbnVwLiBBbm9ueW1vdXMgbGltaXRzOiAxIHJlcXVlc3QgYXQgYSB0aW1lIHBlciBJUCwgfjQ1cyBhcGFydCwgbWF4IDEwMCB0ZXh0IHJlcGxpZXMvZGF5IHBlciBJUC4iCiAgICB9LAogICAgewogICAgICAibmFtZSI6ICJPcGVuUm91dGVyIGZyZWUgbW9kZWxzIiwKICAgICAgImVuZHBvaW50IjogImh0dHBzOi8vb3BlbnJvdXRlci5haS9hcGkvdjEiLAogICAgICAia2V5bGVzcyI6IGZhbHNlLAogICAgICAicmVxdWlyZXNGcmVlQWNjb3VudEtleSI6IHRydWUsCiAgICAgICJmcmVlTW9kZWxzIjogWwogICAgICAgICJ6LWFpL2dsbS01LjM6ZnJlZSIsCiAgICAgICAgIn56LWFpL2dsbS1sYXRlc3Q6ZnJlZSIsCiAgICAgICAgIm1ldGEvbXVzZS1lbWJlci0xLjE6ZnJlZSIsCiAgICAgICAgIm52aWRpYS9uZW1vdHJvbi0zLXVsdHJhLTU1MGItYTU1YjpmcmVlIiwKICAgICAgICAibnZpZGlhL25lbW90cm9uLTMuNS1zdXBlci12bDpmcmVlIiwKICAgICAgICAiZ29vZ2xlL2dlbW1hLTQtMzFiLWl0OmZyZWUiLAogICAgICAgICJnb29nbGUvZ2VtbWEtNC0yNmItYTRiLWl0OmZyZWUiLAogICAgICAgICJvcGVucm91dGVyL2ZyZWUiCiAgICAgIF0sCiAgICAgICJub3RlcyI6ICJGcmVlIHRpZXI6IDIwIHJlcS9taW4sIDUwIHJlcS9kYXkgKDEsMDAwL2RheSBhZnRlciBidXlpbmcgMTAgY3JlZGl0cyBsaWZldGltZSAtIHBhaWQgdG9wLXVwKS4gR0xNIDUuMyBmcmVlIGFkZGVkIHRvIE9wZW5Sb3V0ZXIgcm9zdGVyIERlYyAyMDI2ICgxTSBjb250ZXh0KS4iCiAgICB9CiAgXSwKICAiaW1hZ2UiOiBbCiAgICB7CiAgICAgICJuYW1lIjogIlBvbGxpbmF0aW9ucyBDbGFzc2ljIEltYWdlIChrZXlsZXNzKSIsCiAgICAgICJlbmRwb2ludCI6ICJodHRwczovL2ltYWdlLnBvbGxpbmF0aW9ucy5haS9wcm9tcHQvIiwKICAgICAgImtleWxlc3MiOiB0cnVlLAogICAgICAiYmVzdEZyZWVNb2RlbCI6ICJzYW5hIiwKICAgICAgIm5vdGVzIjogIk5vIGtleS4gMSBpbWFnZSBtb2RlbCwgdXAgdG8gNzY4eDc2OCwgc21hbGwgUG9sbGluYXRpb25zIGxvZ28sIDEgcmVxdWVzdCBhdCBhIHRpbWUgcGVyIElQLiIKICAgIH0KICBdCn0K
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "notes": "Keyless/public engines and current best FREE model names only. Never put a personal API key in this file.",
+  "translation": [
+    {
+      "name": "Google Translate (keyless)",
+      "endpoint": "https://translate.googleapis.com/translate_a/single?client=gtx",
+      "keyless": true,
+      "notes": "Free, no key, no signup."
+    }
+  ],
+  "chat": [
+    {
+      "name": "Pollinations Classic (keyless)",
+      "endpoint": "https://text.pollinations.ai/",
+      "openaiEndpoint": "https://text.pollinations.ai/openai",
+      "keyless": true,
+      "bestFreeModel": "openai-fast",
+      "modelLabel": "GPT-6 Luna",
+      "notes": "No key, no signup. Anonymous limits: 1 request at a time per IP, ~45s apart, max 100 text replies/day per IP."
+    },
+    {
+      "name": "OpenRouter free models",
+      "endpoint": "https://openrouter.ai/api/v1",
+      "keyless": false,
+      "requiresFreeAccountKey": true,
+      "freeModels": [
+        "z-ai/glm-5.3:free",
+        "~z-ai/glm-latest:free",
+        "meta/muse-ember-1.1:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-super-vl:free",
+        "google/gemma-4-31b-it:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "openrouter/free"
+      ],
+      "notes": "Free tier: 20 req/min, 50 req/day (1,000/day after buying 10 credits lifetime - paid top-up). GLM 5.3 free added to OpenRouter roster Dec 2026 (1M context)."
+    }
+  ],
+  "image": [
+    {
+      "name": "Pollinations Classic Image (keyless)",
+      "endpoint": "https://image.pollinations.ai/prompt/",
+      "keyless": true,
+      "bestFreeModel": "sana",
+      "notes": "No key. 1 image model, up to 768x768, small Pollinations logo, 1 request at a time per IP."
+    }
+  ],
+  "voice": [
+    {
+      "name": "Gemini Live 1 (Google AI Studio free tier)",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+      "api": "Live Interactions API (WebRTC/WebSocket) and BidiGenerateContent",
+      "keyless": false,
+      "requiresFreeAccountKey": true,
+      "model": "gemini-live-1",
+      "modelLabel": "Gemini Live 1",
+      "freeTierLimits": "Free tier (per Google docs): 5 RPM, 65,000 TPM, 20 requests/day, max 5 concurrent sessions; input and output free of charge on the free tier.",
+      "notes": "Production real-time conversational audio and video model, 70+ languages, 2,000+ preset voices. Requires a free Google AI Studio API key - never put the key value in this file. Verified on Google's own pricing and rate-limits pages Dec 16, 2026."
+    },
+    {
+      "name": "Gemini Live Duplex 1 (Google AI Studio free tier)",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+      "api": "Live Interactions API only (WebRTC/WebSocket), v1beta",
+      "keyless": false,
+      "requiresFreeAccountKey": true,
+      "model": "gemini-live-duplex-1",
+      "modelLabel": "Gemini Live Duplex 1",
+      "freeTierLimits": "Free tier (per Google docs): 5 RPM, 65,000 TPM, 5 requests/day, max 1 concurrent session; session time free of charge on the free tier.",
+      "notes": "Full-duplex audio-visual peer model: listens, sees 1 FPS video, and speaks on one continuous timeline; English-optimized. NOT intended for always-on applications. Requires a free Google AI Studio API key - never put the key value in this file. Verified on Google's own pricing and rate-limits pages Dec 16, 2026."
+    }
+  ]
+}
