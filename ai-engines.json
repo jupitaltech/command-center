@@ -2,6 +2,7 @@
   "version": 1,
   "updated": "2026-12-16",
   "notes": "Keyless/public engines and current best FREE model names only. Never put a personal API key in this file.",
+  "operatingProtocol": "Before using or adding any engine, model, or tool, check how it is best used \u2014 documented strengths, limits (rate limits, quotas, context size, concurrency), and the workload it suits \u2014 and route each job to the engine that fits it best, for efficiency, accuracy, and effectiveness. Reserve scarce or specialized engines for the work only they do well (e.g. Gemini Live Duplex 1, 5 free sessions/day and 1 concurrent, is reserved for the Universal Translator's live two-way conversations, not casual chat); never burn a scarce engine on a job a plentiful one does as well. Verified-better free upgrades are adopted automatically; unverified, unsettled, or not-better finds are not adopted. Full text: OPERATING-PROTOCOL.md.",
   "translation": [
     {
       "name": "Google Translate (keyless)",
